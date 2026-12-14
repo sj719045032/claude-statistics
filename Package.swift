@@ -48,8 +48,8 @@ let package = Package(
         // SDK_MODE_BEGIN — managed by scripts/sdk-mode.sh
         .binaryTarget(
             name: "ClaudeStatisticsKit",
-            url: "https://github.com/sj719045032/claude-statistics/releases/download/sdk-v0.7.0/ClaudeStatisticsKit.xcframework.zip",
-            checksum: "aac132a2c1e6fdba87afa1d0b3582fcfdc26ef1b891c34b6f5115f998cd8a042"
+            url: "https://github.com/sj719045032/claude-statistics/releases/download/sdk-v0.7.1/ClaudeStatisticsKit.xcframework.zip",
+            checksum: "4a9e5d5f8728000865e8d6dce8ace1a1641b5e90292a256dda7e53e0ee09d325"
         )
         // SDK_MODE_END
     ]

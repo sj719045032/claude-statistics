@@ -34,7 +34,7 @@ const steps = isZh
         bullets: [
           "macOS 14 Sonoma 或更新",
           "Apple Silicon(M1+)或 Intel",
-          "至少装了一个 AI CLI:Claude Code、Codex 或 Gemini"
+          "至少装了一个 AI 工具:Claude Code、Codex 或 Antigravity(桌面端 / CLI)"
         ]
       },
       {
@@ -56,7 +56,7 @@ const steps = isZh
       {
         n: "03",
         title: "首次启动 · 授权访问",
-        body: "应用第一次启动时会请求读取 ~/.claude、~/.codex 和 ~/.gemini 三个目录。所有解析都在本地完成 — 没有数据离开你的机器。",
+        body: "应用第一次启动时会请求读取 ~/.claude、~/.codex 和 ~/.gemini/antigravity 目录。所有解析都在本地完成 — 没有数据离开你的机器。",
         bullets: [
           "在 macOS 隐私设置里授权 Full Disk Access(可选,提升性能)",
           "应用图标会出现在菜单栏 — 这是它的家",
@@ -85,7 +85,7 @@ const steps = isZh
             lines: [
               "Claude → ~/.claude/settings.json 的 hooks 字段(PreToolUse、PostToolUse、Notification、Stop、PermissionRequest 等)",
               "Codex → ~/.codex/hooks.json + ~/.codex/config.toml 中启用 [features] codex_hooks = true",
-              "Gemini → ~/.gemini/settings.json 的 hooks 字段(BeforeTool、AfterTool、Notification 等)"
+              "Antigravity → ~/.gemini/config/hooks.json 的 claude-statistics 节点(SessionStart、PreInvocation、PostToolUse、Stop 等)"
             ]
           },
           {
@@ -96,7 +96,7 @@ const steps = isZh
           {
             title: "切换 CLI 账号",
             text:
-              "Settings → Accounts。每个 provider 可以保存多个账号,一键切换激活身份 — 应用直接重写 CLI 读取的认证文件,下一次 claude / codex / gemini 调用就以新身份运行。",
+              "Settings → Accounts。每个支持多账号的 provider 可以保存多个账号,一键切换激活身份 — 应用直接重写 CLI 读取的认证文件,下一次 claude / codex 调用就以新身份运行。",
             lines: []
           },
           {
@@ -137,7 +137,7 @@ const steps = isZh
         bullets: [
           "macOS 14 Sonoma or newer",
           "Apple Silicon (M1+) or Intel",
-          "At least one AI CLI installed: Claude Code, Codex, or Gemini"
+          "At least one AI tool installed: Claude Code, Codex, or Antigravity (Desktop / CLI)"
         ]
       },
       {
@@ -159,7 +159,7 @@ const steps = isZh
       {
         n: "03",
         title: "First launch · grant access",
-        body: "On first launch the app asks to read ~/.claude, ~/.codex and ~/.gemini. All parsing happens locally — nothing leaves your machine.",
+        body: "On first launch the app asks to read ~/.claude, ~/.codex and ~/.gemini/antigravity. All parsing happens locally — nothing leaves your machine.",
         bullets: [
           "Grant Full Disk Access in System Settings (optional, for performance)",
           "The app icon lives in the menu bar — that's its home",
@@ -188,7 +188,7 @@ const steps = isZh
             lines: [
               "Claude → hooks field in ~/.claude/settings.json (PreToolUse, PostToolUse, Notification, Stop, PermissionRequest, etc.)",
               "Codex → ~/.codex/hooks.json + [features] codex_hooks = true in ~/.codex/config.toml",
-              "Gemini → hooks field in ~/.gemini/settings.json (BeforeTool, AfterTool, Notification, etc.)"
+              "Antigravity → claude-statistics entry in ~/.gemini/config/hooks.json (SessionStart, PreInvocation, PostToolUse, Stop, etc.)"
             ]
           },
           {
@@ -199,7 +199,7 @@ const steps = isZh
           {
             title: "Switch CLI accounts",
             text:
-              "Settings → Accounts. Save multiple accounts per provider; one-click switches the active identity — the app rewrites the auth file the CLI reads, so your next claude / codex / gemini invocation runs as the new user.",
+              "Settings → Accounts. Save multiple accounts per provider; one-click switches the active identity — the app rewrites the auth file the CLI reads, so your next claude / codex invocation runs as the new user.",
             lines: []
           },
           {

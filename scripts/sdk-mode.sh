@@ -30,8 +30,8 @@ set -euo pipefail
 # `published` mode's url + checksum are kept in the constants below.
 # Bump them in lockstep with each new sdk-v<x.y.z> release.
 
-PUBLISHED_SDK_TAG="sdk-v0.7.0"
-PUBLISHED_SDK_CHECKSUM="aac132a2c1e6fdba87afa1d0b3582fcfdc26ef1b891c34b6f5115f998cd8a042"
+PUBLISHED_SDK_TAG="sdk-v0.7.1"
+PUBLISHED_SDK_CHECKSUM="4a9e5d5f8728000865e8d6dce8ace1a1641b5e90292a256dda7e53e0ee09d325"
 PUBLISHED_SDK_URL="https://github.com/sj719045032/claude-statistics/releases/download/${PUBLISHED_SDK_TAG}/ClaudeStatisticsKit.xcframework.zip"
 CATALOG_PUBLISHED_URL="https://github.com/sj719045032/claude-statistics"
 CATALOG_PUBLISHED_BRANCH="main"

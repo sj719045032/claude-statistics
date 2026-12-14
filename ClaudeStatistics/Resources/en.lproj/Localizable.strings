@@ -700,6 +700,7 @@
 "notch.settings.detailSection.events" = "Events";
 "notch.settings.provider.claude" = "Claude Code";
 "notch.settings.provider.codex" = "Codex CLI";
+"notch.settings.provider.antigravity" = "Antigravity";
 "notch.settings.provider.gemini" = "Gemini CLI";
 "notch.settings.provider.comingSoon" = "Coming soon";
 "notch.settings.detailSection.integrations" = "Integrations";

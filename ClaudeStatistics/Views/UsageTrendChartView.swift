@@ -50,7 +50,7 @@ struct UsageTrendChartView: View {
                         animationProgress = 1
                     }
                 }
-                .onChange(of: dataPoints.count) { _, _ in
+                .onChange(of: granularity) { _, _ in
                     animationProgress = 0
                     withAnimation(.easeOut(duration: 0.8)) {
                         animationProgress = 1

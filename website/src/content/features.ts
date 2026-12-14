@@ -63,7 +63,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "01 · Sessions & Transcript",
     title: "Every session, every tool call, fully searchable.",
     lede:
-      "Browse transcripts from ~/.claude, ~/.codex and ~/.gemini grouped by working directory. Full-text search across the entire archive, with tool calls classified, color-coded and easy to read.",
+      "Browse transcripts from ~/.claude, ~/.codex and ~/.gemini/antigravity grouped by working directory. Full-text search across the entire archive, with tool calls classified, color-coded and easy to read.",
     heroImage: "/docs/screenshots/transcript-search.png",
     heroImageAlt: "Transcript search inside Claude Statistics with classified tool calls",
     hubKicker: "01 · Sessions",
@@ -103,7 +103,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
         {
           heading: "Local discovery",
           text:
-            "On launch, the app walks ~/.claude, ~/.codex and ~/.gemini, then keeps watching them via FSEvents."
+            "On launch, the app walks ~/.claude, ~/.codex and ~/.gemini/antigravity, then keeps watching them via FSEvents."
         },
         {
           heading: "JSONL parsing",
@@ -139,7 +139,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "02 · All-time Analytics",
     title: "53-week heatmap. Daily rhythm. Real cost signal.",
     lede:
-      "All-time, daily, weekly and monthly views aggregated across Claude Code, Codex CLI and Gemini CLI. Project rankings ordered by cost, dual-axis trend charts, model and cache distribution.",
+      "All-time, daily, weekly and monthly views aggregated across Claude Code, Codex CLI and Antigravity. Project rankings ordered by cost, dual-axis trend charts, model and cache distribution.",
     heroImage: "/docs/screenshots/statistics-overview.png",
     heroImageAlt: "Statistics overview with 53-week heatmap, KPI cards and trend chart",
     hubKicker: "02 · Analytics",
@@ -215,17 +215,17 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "03 · Quota & Subscription Windows",
     title: "Know whether you'll hit the ceiling before reset.",
     lede:
-      "Track Claude's 5h / 7d / per-model windows, Codex's 5h and weekly windows, Gemini's grouped Pro / Flash / Flash-Lite quotas. Green → amber → red tells you at a glance.",
+      "Track Claude's 5h / 7d / per-model windows, Codex's 5h and weekly windows, and marketplace subscription endpoints. Green → amber → red tells you at a glance.",
     heroImage: "/docs/screenshots/usage-hover.png",
-    heroImageAlt: "Usage windows with countdowns and grouped quota buckets",
+    heroImageAlt: "Usage windows with countdowns and subscription quota windows",
     hubKicker: "03 · Usage",
     hubTitle: "Subscription windows · reset countdowns · per provider.",
     hubBlurb:
-      "Live quota pressure for Claude, Codex and Gemini. Pulled from official APIs where available, computed locally otherwise.",
+      "Live quota pressure for Claude, Codex and subscription plugins. Pulled from official APIs where available, computed locally otherwise.",
     hubBullets: [
       "Claude 5h / 7d / 7d-Sonnet windows from the OAuth API",
       "Codex 5h and weekly windows reconciled from the local JWT",
-      "Gemini grouped quota buckets with reset-anchored trends"
+      "Subscription plugins bring custom quota windows and reset-anchored trends"
     ],
     capabilities: [
       {
@@ -263,9 +263,9 @@ const en: Record<FeatureSlug, FeatureDetail> = {
             "Codex CLI ships a JWT with the active plan; we decode it locally for plan tier and reconcile against transcript activity for usage."
         },
         {
-          heading: "Gemini — grouped buckets",
+          heading: "Subscription plugins",
           text:
-            "Pro / Flash / Flash-Lite quotas are tracked as separate counters with their own reset times."
+            "Third-party endpoints plug in their own quota windows, exhaust estimates, and per-model pricing."
         }
       ]
     },
@@ -291,7 +291,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "04 · Notch Island",
     title: "A live activity surface docked to the MacBook notch.",
     lede:
-      "Normally just a black notch — invisible to your workflow. When Claude Code, Codex or Gemini has something happening (waiting, working, awaiting approval), it expands. Hit Return to land in the exact terminal tab.",
+      "Normally just a black notch — invisible to your workflow. When Claude Code, Codex or Antigravity has something happening (waiting, working, awaiting approval), it expands. Hit Return to land in the exact terminal tab or desktop app.",
     heroImage: "/notch-island.png",
     heroImageAlt: "Notch Island showing active sessions, permission card and completion",
     hubKicker: "04 · Notch Island",
@@ -326,7 +326,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     howItWorks: {
       title: "How it works",
       intro:
-        "Notch Island is driven entirely by hooks. Claude Statistics installs hooks into ~/.claude/settings.json, ~/.codex/hooks.json and ~/.gemini/settings.json — events flow back as JSON over stdin.",
+        "Notch Island is driven entirely by hooks. Claude Statistics installs hooks into ~/.claude/settings.json, ~/.codex/hooks.json and ~/.gemini/config/hooks.json — events flow back as JSON over stdin.",
       steps: [
         {
           heading: "Hook events",
@@ -367,7 +367,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "05 · Accounts & CLI Identity",
     title: "Switch the CLI account itself, not just a label.",
     lede:
-      "Claude Statistics keeps managed accounts for Claude, Codex and Gemini, then switches the live account that the CLI uses when you pick another identity.",
+      "Claude Statistics keeps managed accounts for Claude and Codex, then switches the live account that the CLI uses when you pick another identity.",
     heroImage: "/docs/screenshots/hero-overview.png",
     heroImageAlt: "Provider context with managed account list and switch controls",
     hubKicker: "05 · Accounts",
@@ -376,7 +376,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
       "Add provider accounts in Settings, swap the active CLI identity from the same panel — no manual auth file editing.",
     hubBullets: [
       "Add new provider accounts without editing dotfiles",
-      "Swap the live Claude / Codex / Gemini CLI identity in-app",
+      "Swap the live Claude / Codex CLI identity in-app",
       "Provider home and account state stay separate so you can change either independently"
     ],
     capabilities: [
@@ -384,13 +384,13 @@ const en: Record<FeatureSlug, FeatureDetail> = {
         num: "01",
         title: "Managed account roster",
         text:
-          "Every Claude, Codex and Gemini account you've added shows up as a row, with current status and a one-click switch. Auth files are written atomically."
+          "Every Claude and Codex account you've added shows up as a row, with current status and a one-click switch. Auth files are written atomically."
       },
       {
         num: "02",
         title: "Live identity swap",
         text:
-          "Switching identity rewrites the active token / refresh credential the CLI reads — your next claude / codex / gemini invocation runs as the new user."
+          "Switching identity rewrites the active token / refresh credential the CLI reads — your next claude / codex invocation runs as the new user."
       },
       {
         num: "03",
@@ -402,7 +402,7 @@ const en: Record<FeatureSlug, FeatureDetail> = {
     howItWorks: {
       title: "How it works",
       intro:
-        "Each provider exposes a different auth layout — Claude's OAuth file, Codex's JWT, Gemini's settings. The app abstracts them behind a managed-account model.",
+        "Each provider exposes a different auth layout — Claude's OAuth file, Codex's JWT, subscription tokens. The app abstracts them behind a managed-account model.",
       steps: [
         {
           heading: "Capture",
@@ -522,7 +522,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "01 · 会话与 Transcript",
     title: "每个会话、每次工具调用,全部可搜。",
     lede:
-      "浏览来自 ~/.claude、~/.codex、~/.gemini 的 transcript,按工作目录折叠展开。⌘F 全库 FTS 搜索,工具调用分色渲染、Markdown 与代码块支持。",
+      "浏览来自 ~/.claude、~/.codex、~/.gemini/antigravity 的 transcript,按工作目录折叠展开。⌘F 全库 FTS 搜索,工具调用分色渲染、Markdown 与代码块支持。",
     heroImage: "/docs/screenshots/transcript-search.png",
     heroImageAlt: "Claude Statistics 中的 transcript 搜索界面,工具调用分类显示",
     hubKicker: "01 · Sessions",
@@ -562,7 +562,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
         {
           heading: "本地发现",
           text:
-            "启动时遍历 ~/.claude、~/.codex 和 ~/.gemini,之后通过 FSEvents 持续监听变化。"
+            "启动时遍历 ~/.claude、~/.codex 和 ~/.gemini/antigravity,之后通过 FSEvents 持续监听变化。"
         },
         {
           heading: "JSONL 解析",
@@ -598,7 +598,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "02 · 全时段分析",
     title: "53 周热力图、每日节律、真实成本信号。",
     lede:
-      "全时段、日、周、月多维度统计,跨 Claude Code、Codex CLI、Gemini CLI 聚合。项目按成本排名、双 Y 轴趋势图、模型与缓存分布。",
+      "全时段、日、周、月多维度统计,跨 Claude Code、Codex CLI、Antigravity 聚合。项目按成本排名、双 Y 轴趋势图、模型与缓存分布。",
     heroImage: "/docs/screenshots/statistics-overview.png",
     heroImageAlt: "53 周热力图、KPI 概览卡片与趋势图组成的统计总览",
     hubKicker: "02 · Analytics",
@@ -674,17 +674,17 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "03 · 配额与订阅窗口",
     title: "重置之前就知道你会不会撞顶。",
     lede:
-      "追踪 Claude 的 5h / 7d / per-model 窗口,Codex 的 5h 与周窗口,Gemini 的 Pro / Flash / Flash-Lite 分组配额。绿 → 黄 → 红,一眼可读。",
+      "追踪 Claude 的 5h / 7d / per-model 窗口,Codex 的 5h 与周窗口,以及插件订阅配额窗口。绿 → 黄 → 红,一眼可读。",
     heroImage: "/docs/screenshots/usage-hover.png",
-    heroImageAlt: "配额窗口、倒计时与分组 quota buckets",
+    heroImageAlt: "配额窗口、倒计时与订阅配额视图",
     hubKicker: "03 · Usage",
     hubTitle: "订阅窗口 · 重置倒计时 · 按 provider 分。",
     hubBlurb:
-      "Claude、Codex、Gemini 的实时配额压力。能拉官方 API 就拉,拉不到就在本地算。",
+      "Claude、Codex 与订阅插件的实时配额压力。能拉官方 API 就拉,拉不到就在本地算。",
     hubBullets: [
       "Claude 5h / 7d / 7d-Sonnet 窗口来自 OAuth API",
       "Codex 5h 与周窗口从本地 JWT 重建",
-      "Gemini 分组 quota,基于重置时间锚定的趋势"
+      "订阅插件支持自定义配额窗口与重置锚定趋势"
     ],
     capabilities: [
       {
@@ -722,9 +722,9 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
             "Codex CLI 把 plan 信息编进 JWT;我们在本地解码 plan tier,再与 transcript 活动重建用量。"
         },
         {
-          heading: "Gemini — 分组 buckets",
+          heading: "订阅扩展插件",
           text:
-            "Pro / Flash / Flash-Lite 各自独立追踪,带各自的重置时间。"
+            "第三方 endpoint 可通过订阅插件接入自定义配额窗口、剩余时间推断与按模型定价。"
         }
       ]
     },
@@ -750,7 +750,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "04 · 刘海岛",
     title: "停驻在 MacBook 刘海区的实时活动面板。",
     lede:
-      "平时只是一条黑色刘海 — 完全透明于你的工作流。Claude Code、Codex、Gemini 有事情发生时(等待、工作中、等待审批),它才弹出来。Return 一键跳回会话所在的精确终端 tab。",
+      "平时只是一条黑色刘海 — 完全透明于你的工作流。Claude Code、Codex、Antigravity 有事情发生时(等待、工作中、等待审批),它才弹出来。Return 一键跳回会话所在的精确终端 tab 或桌面端窗口。",
     heroImage: "/notch-island.png",
     heroImageAlt: "刘海岛展示活动会话、权限卡片与任务完成状态",
     hubKicker: "04 · Notch Island",
@@ -785,7 +785,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     howItWorks: {
       title: "工作原理",
       intro:
-        "刘海岛完全由 hook 驱动。Claude Statistics 把 hook 安装到 ~/.claude/settings.json、~/.codex/hooks.json 与 ~/.gemini/settings.json — 事件以 JSON 形式从 stdin 回流。",
+        "刘海岛完全由 hook 驱动。Claude Statistics 把 hook 安装到 ~/.claude/settings.json、~/.codex/hooks.json 与 ~/.gemini/config/hooks.json — 事件以 JSON 形式从 stdin 回流。",
       steps: [
         {
           heading: "Hook 事件",
@@ -826,7 +826,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     eyebrow: "05 · 账号与 CLI 身份",
     title: "切换的是 CLI 账号本身,不是一个标签。",
     lede:
-      "Claude Statistics 为 Claude、Codex、Gemini 维护托管账号;选择另一个身份时,真正切换 CLI 当前生效的 live account。",
+      "Claude Statistics 为 Claude 与 Codex 维护托管账号;选择另一个身份时,真正切换 CLI 当前生效的 live account。",
     heroImage: "/docs/screenshots/hero-overview.png",
     heroImageAlt: "Provider 上下文与托管账号列表、切换控件",
     hubKicker: "05 · Accounts",
@@ -835,7 +835,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
       "在 Settings 添加 provider 账号,在同一面板切换激活的 CLI 身份 — 不需手改认证文件。",
     hubBullets: [
       "添加新 provider 账号无需手改 dotfiles",
-      "应用内切换 Claude / Codex / Gemini 当前激活身份",
+      "应用内切换 Claude / Codex 当前激活身份",
       "Provider home 与账号状态彼此独立,可分别调整"
     ],
     capabilities: [
@@ -843,13 +843,13 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
         num: "01",
         title: "托管账号列表",
         text:
-          "你添加过的每个 Claude、Codex、Gemini 账号显示为一行,带当前状态与一键切换。认证文件原子写入。"
+          "你添加过的每个 Claude 与 Codex 账号显示为一行,带当前状态与一键切换。认证文件原子写入。"
       },
       {
         num: "02",
         title: "实时身份切换",
         text:
-          "切换身份会重写 CLI 读取的活跃 token / refresh credential — 下次 claude / codex / gemini 调用就以新用户身份运行。"
+          "切换身份会重写 CLI 读取的活跃 token / refresh credential — 下次 claude / codex 调用就以新用户身份运行。"
       },
       {
         num: "03",
@@ -861,7 +861,7 @@ const zh: Record<FeatureSlug, FeatureDetail> = {
     howItWorks: {
       title: "工作原理",
       intro:
-        "每个 provider 的认证布局不同 — Claude 的 OAuth 文件、Codex 的 JWT、Gemini 的 settings。应用以托管账号模型抽象这些差异。",
+        "每个 provider 的认证布局不同 — Claude 的 OAuth 文件、Codex 的 JWT、订阅扩展 token。应用以托管账号模型抽象这些差异。",
       steps: [
         {
           heading: "捕获",

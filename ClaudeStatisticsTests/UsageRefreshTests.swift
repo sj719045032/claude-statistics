@@ -137,6 +137,40 @@ final class UsageRefreshTests: XCTestCase {
         XCTAssertEqual(vm.fiveHourPercent, 42)
     }
 
+    private struct GuidanceError: LocalizedError {
+        var errorDescription: String? { "Install CLI to view quota" }
+        var recoverySuggestion: String? { "Run cli login and retry." }
+    }
+
+    private actor GuidanceSource: ProviderUsageSource {
+        var shouldFail = true
+        nonisolated func loadCachedSnapshot() -> ProviderUsageSnapshot? { nil }
+        func resolve() { shouldFail = false }
+        func refreshSnapshot() async throws -> ProviderUsageSnapshot {
+            if shouldFail { throw GuidanceError() }
+            return .init(data: .init(fiveHour: .init(utilization: 25)), fetchedAt: Date(timeIntervalSince1970: 2000))
+        }
+    }
+
+    func testSetupGuidanceSurfacesRecoverySuggestionWithoutErrorBanner() async {
+        let source = GuidanceSource()
+        let vm = UsageViewModel()
+        vm.configure(source: source, usagePresentation: .standard)
+
+        await vm.refresh()
+        XCTAssertNil(vm.errorMessage)
+        XCTAssertEqual(vm.setupGuidance, UsageSetupGuidance(
+            title: "Install CLI to view quota",
+            detail: "Run cli login and retry."
+        ))
+
+        await source.resolve()
+        await vm.forceRefresh()
+        XCTAssertNil(vm.setupGuidance)
+        XCTAssertNil(vm.errorMessage)
+        XCTAssertEqual(vm.fiveHourPercent, 25)
+    }
+
     private func assertCalls(_ expected: Int, source: Source, file: StaticString = #filePath, line: UInt = #line) async {
         let actual = await source.calls
         XCTAssertEqual(actual, expected, file: file, line: line)

@@ -184,4 +184,34 @@ final class UsageTrendViewModelTests: XCTestCase {
         XCTAssertEqual(points.last?.cost, 2)
         XCTAssertEqual(points.map(\.time), points.map(\.time).sorted())
     }
+
+    func testVersionBumpPreservesPreviousResultForSameViewWhileComputing() async {
+        let gate = Gate()
+        let started = expectation(description: "v2 started")
+        let model = UsageTrendViewModel { input in
+            if input.request.version == 2 {
+                started.fulfill()
+                await gate.wait()
+            }
+            return .init(request: input.request, dataPoints: [
+                TrendDataPoint(time: input.request.windowStart, tokens: 0, cost: 0),
+                TrendDataPoint(time: input.request.dataEnd, tokens: Int(input.request.version * 100), cost: 1),
+            ], modelBreakdown: [])
+        }
+
+        await load(input(version: 1), into: model)
+        XCTAssertEqual(model.result?.request.version, 1)
+
+        // Same source/granularity/filter with bumped version must keep v1 visible while v2 computes.
+        model.request(input(version: 2))
+        await fulfillment(of: [started], timeout: 3)
+        XCTAssertEqual(model.result?.request.version, 1)
+
+        // Switching to a different source clears stale result immediately.
+        let otherSource = NSObject()
+        model.request(input(version: 1, source: otherSource))
+        XCTAssertNil(model.result)
+
+        await gate.open()
+    }
 }

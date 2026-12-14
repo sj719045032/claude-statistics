@@ -98,6 +98,11 @@ private final class UsageCacheWatcher {
     }
 }
 
+struct UsageSetupGuidance: Equatable {
+    let title: String
+    let detail: String
+}
+
 @MainActor
 final class UsageViewModel: ObservableObject {
     @Published var usageData: UsageData?
@@ -109,6 +114,7 @@ final class UsageViewModel: ObservableObject {
     @Published var subscriptionInfo: SubscriptionInfo?
     @Published var isLoading = false
     @Published var errorMessage: String?
+    @Published var setupGuidance: UsageSetupGuidance?
     @Published var lastFetchedAt: Date?
     @Published var autoRefreshInterval: TimeInterval = 300
     var dashboardURL: URL? {
@@ -156,6 +162,7 @@ final class UsageViewModel: ObservableObject {
         self.usagePresentation = usagePresentation
         usageData = nil
         errorMessage = nil
+        setupGuidance = nil
         lastFetchedAt = nil
         isLoading = false
         startWatchingCacheIfNeeded()
@@ -200,6 +207,7 @@ final class UsageViewModel: ObservableObject {
         let source = usageSource
         isLoading = true
         errorMessage = nil
+        setupGuidance = nil
         wantsRateLimitError = showRateLimitError
         let task = Task {
             guard let source else { throw UsageError.invalidResponse }
@@ -229,6 +237,7 @@ final class UsageViewModel: ObservableObject {
             usageData = snapshot.data
             lastFetchedAt = snapshot.fetchedAt
             errorMessage = nil
+            setupGuidance = nil
             consecutiveFailures = 0
             nextAutomaticRefreshAt = nil
             rateLimitedUntil = nil
@@ -241,8 +250,19 @@ final class UsageViewModel: ObservableObject {
                 let until = now().addingTimeInterval(TimeInterval(max(1, seconds)))
                 rateLimitedUntil = until
                 nextAutomaticRefreshAt = max(nextAutomaticRefreshAt!, until)
+                setupGuidance = nil
                 if wantsRateLimitError { errorMessage = rateLimitMessage(for: .rateLimited(retryInSeconds: seconds)) }
+            } else if let localized = error as? LocalizedError,
+                      let recovery = localized.recoverySuggestion?.trimmingCharacters(in: .whitespacesAndNewlines),
+                      !recovery.isEmpty {
+                let title = localized.errorDescription?.trimmingCharacters(in: .whitespacesAndNewlines)
+                setupGuidance = UsageSetupGuidance(
+                    title: (title?.isEmpty == false ? title! : recovery),
+                    detail: recovery
+                )
+                errorMessage = nil
             } else {
+                setupGuidance = nil
                 errorMessage = error.localizedDescription
             }
             if usageData == nil { loadCache() }

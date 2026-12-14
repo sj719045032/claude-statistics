@@ -62,28 +62,32 @@ struct UsageView: View {
                     quotaBucketsContent(usage)
                 }
             } else if !viewModel.isLoading {
-                if let error = viewModel.errorMessage {
-                    errorBanner(error)
-                }
-
-                VStack(spacing: 8) {
-                    Image(systemName: "exclamationmark.icloud")
-                        .font(.system(size: 24))
-                        .foregroundStyle(.tertiary)
-
-                    Text("usage.noData")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-
-                    Button(action: { Task { await viewModel.forceRefresh() } }) {
-                        Label("usage.retry", systemImage: "arrow.clockwise")
-                            .font(.system(size: 12))
+                if let guidance = viewModel.setupGuidance {
+                    setupGuidanceCard(guidance)
+                } else {
+                    if let error = viewModel.errorMessage {
+                        errorBanner(error)
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+
+                    VStack(spacing: 8) {
+                        Image(systemName: "exclamationmark.icloud")
+                            .font(.system(size: 24))
+                            .foregroundStyle(.tertiary)
+
+                        Text("usage.noData")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+
+                        Button(action: { Task { await viewModel.forceRefresh() } }) {
+                            Label("usage.retry", systemImage: "arrow.clockwise")
+                                .font(.system(size: 12))
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
                 }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
 
                 localTrendContent(usage: nil)
             }
@@ -593,7 +597,16 @@ extension UsageView {
 
     private func trendChart(request: UsageTrendRequest, showsEmpty: Bool = false) -> some View {
         let ready = appState.isPopoverVisible && store.isFullParseComplete && request.windowStart < request.dataEnd
-        let info = trendModel.result?.request == request ? trendModel.result : nil
+        let info: UsageTrendViewModel.Result? = {
+            guard let current = trendModel.result else { return nil }
+            if current.request == request { return current }
+            if current.request.source == request.source,
+               current.request.granularity == request.granularity,
+               current.request.modelFilter == request.modelFilter {
+                return current
+            }
+            return nil
+        }()
         return VStack(spacing: 12) {
             if showsEmpty || info != nil {
                 windowTimeRange(start: request.windowStart, end: request.windowEnd)
@@ -627,6 +640,39 @@ extension UsageView {
             return UsageDateFormatters.dateOnly.string(from: prevDay) + " 24:00"
         }
         return UsageDateFormatters.dateTime.string(from: date)
+    }
+
+    func setupGuidanceCard(_ guidance: UsageSetupGuidance) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                Image(systemName: "terminal")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
+                Text(guidance.title)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundStyle(.primary)
+                Spacer()
+                Button(action: { Task { await viewModel.forceRefresh() } }) {
+                    Label("usage.retry", systemImage: "arrow.clockwise")
+                        .font(.caption2)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.blue)
+            }
+            Text(guidance.detail)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.primary.opacity(0.04))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 
     func errorBanner(_ error: String) -> some View {

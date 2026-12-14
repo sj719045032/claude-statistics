@@ -277,6 +277,8 @@ final class ModelPricing {
         if let p = models[model] {
             return Self.effectiveClaudePricing(p, modelID: lower, at: date)
         }
+        if lower.contains("gemini-4-neon") { return models["gemini-4-neon"] ?? defaultPricing }
+        if lower.contains("gemini-4-hydrogen") { return models["gemini-4-hydrogen"] ?? defaultPricing }
         if lower.contains("gemini-3.1-pro") { return models["gemini-3.1-pro-preview"] ?? defaultPricing }
         if lower.contains("gemini-3-pro") { return models["gemini-3-pro-preview"] ?? defaultPricing }
         if lower.contains("gemini-3.1-flash-lite") { return models["gemini-3.1-flash-lite-preview"] ?? defaultPricing }

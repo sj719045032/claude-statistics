@@ -113,16 +113,16 @@ const providers = [
     badges: isZh ? ["WAL recovery", "live watch", "local JWT"] : ["WAL recovery", "live watch", "local JWT"]
   },
   {
-    name: "Gemini CLI",
-    sub: "Google · grouped",
-    color: "#7a6fa3",
-    sym: "G",
+    name: "Antigravity",
+    sub: "Google · Desktop & CLI",
+    color: "#5770fa",
+    sym: "A",
     foot: isZh
-      ? "分组 quota buckets 可视化,支持基于重置时间的本地趋势图。"
-      : "Grouped quota buckets visualized, with local trend charts anchored to reset times.",
-    statLabel: isZh ? "配额分组" : "Quota groups",
-    statValue: isZh ? "Pro / Flash / Flash Lite" : "Pro / Flash / Flash Lite",
-    badges: ["Pro", "Flash", "Flash Lite"]
+      ? "同时适配 Antigravity 桌面端、IDE 与 agy CLI：读取本地会话索引、流式 JSONL 转录与生命周期 Hook。"
+      : "Covers Antigravity Desktop, IDE, and agy CLI: reads local conversation summaries, streaming JSONL transcripts, and lifecycle hooks.",
+    statLabel: isZh ? "桌面端 + CLI" : "Desktop + CLI",
+    statValue: isZh ? "流式转录 + 刘海岛 Hook" : "Streaming JSONL + Notch hooks",
+    badges: ["Desktop", "agy CLI", "Hooks"]
   }
 ];
 
@@ -382,7 +382,7 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
             <span class="mb-prov-sw">
               <button class="on">Claude</button>
               <button>Codex</button>
-              <button>Gemini</button>
+              <button>Antigravity</button>
             </span>
           </div>
         </div>
@@ -424,8 +424,8 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
         </h2>
         <p class="lede" style="margin-top:20px;">
           {isZh
-            ? "平时是一条黑色刘海，完全透明于你的工作流。Claude Code / Codex / Gemini 有事情发生时它才弹出来——审批请求、等待输入、会话状态，一眼可见。一键 Return 跳回会话所在的精确终端 tab。"
-            : "Normally just a black notch, invisible to your workflow. Whenever Claude Code / Codex / Gemini has something happening — a permission request, waiting input, a session status change — it expands. One keystroke jumps back to the exact terminal tab."}
+            ? "平时是一条黑色刘海，完全透明于你的工作流。Claude Code / Codex / Antigravity 有事情发生时它才弹出来——审批请求、等待输入、会话状态，一眼可见。一键 Return 跳回会话所在的精确终端 tab 或桌面端窗口。"
+            : "Normally just a black notch, invisible to your workflow. Whenever Claude Code / Codex / Antigravity has something happening — a permission request, waiting input, a session status change — it expands. One keystroke jumps back to the exact terminal tab or desktop app."}
         </p>
         <ul class="notch-feature-list">
           <li>
@@ -534,8 +534,8 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
         <span class="eyebrow">{isZh ? "Provider-aware 设计" : "Provider-aware by design"}</span>
         <h2 class="h2" style="margin-top:16px;">
           {isZh
-            ? "Claude、Codex、Gemini 与插件 provider 各自独立解析、独立计量、独立切账号。"
-            : "Claude, Codex, Gemini, and plugin providers each parse, meter, and switch identity independently."}
+            ? "Claude、Codex、Antigravity 与插件 provider 各自独立解析、独立计量、独立切账号。"
+            : "Claude, Codex, Antigravity, and plugin providers each parse, meter, and switch identity independently."}
         </h2>
         <p>{copy.accounts.text}</p>
       </div>
@@ -636,8 +636,8 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
                   { label: "Claude · 7d window", pct: 46, reset: "4d 12h", color: "var(--accent)" },
                   { label: "Codex · 5h window", pct: 52, reset: "2:10 left", color: "var(--app-magenta)" },
                   { label: "Codex · weekly", pct: 37, reset: "resets Sun", color: "var(--app-orange)" },
-                  { label: "Gemini · Flash", pct: 62, reset: "resets 00:00 UTC", color: "var(--app-blue)" },
-                  { label: "Gemini · Flash Lite", pct: 31, reset: "daily bucket", color: "var(--app-green)" }
+                  { label: "GLM · 5h window", pct: 41, reset: "3:15 left", color: "var(--app-blue)" },
+                  { label: "GLM · weekly", pct: 28, reset: "subscription plugin", color: "var(--app-green)" }
                 ].map((row) => (
                   <div>
                     <div style="display:flex;align-items:baseline;justify-content:space-between;font-family:var(--font-mono);font-size:11px;margin-bottom:6px;">
@@ -654,7 +654,7 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
 
             {index === 5 && (
               <div style="margin-top:18px;display:flex;flex-direction:column;gap:6px;">
-                {["personal · claude-max · live", "work · codex-plus · saved", "team · gemini-pro · ready"].map((row, rowIndex) => (
+                {["personal · claude-max · live", "work · codex-plus · saved", "desktop · antigravity · ready"].map((row, rowIndex) => (
                   <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(28,28,28,0.04);border:1px solid var(--hair);border-radius:8px;font-family:var(--font-mono);font-size:12px;">
                     <span style={`width:6px;height:6px;border-radius:999px;background:${rowIndex === 0 ? "#16a34a" : "rgba(154,154,151,0.4)"}`}></span>
                     {row}
@@ -696,7 +696,7 @@ const bentoLinks = ["sessions", "usage", "analytics", "notch-island", "accounts"
           >
             <div class="sp-head">ALL AI FOOTPRINT</div>
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
-              <div class="sp-prov">Claude + Codex + Gemini</div>
+              <div class="sp-prov">Claude + Codex + Antigravity</div>
               <div class="sp-prov" style="background:rgba(255,255,255,0.18);">AI Identity</div>
             </div>
             <div>

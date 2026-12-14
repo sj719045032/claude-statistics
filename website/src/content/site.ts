@@ -96,7 +96,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     meta: {
       title: "Claude Statistics | Native macOS analytics for AI coding sessions",
       description:
-        "Track Claude Code, Codex CLI, Gemini CLI, and marketplace plugins: sessions, quotas, accounts, tokens, and cost in one native macOS menu bar app."
+        "Track Claude Code, Codex CLI, Antigravity, and marketplace plugins: sessions, quotas, accounts, tokens, and cost in one native macOS menu bar app."
     },
     nav: {
       features: "Features",
@@ -119,7 +119,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "Native analytics for serious AI workflows",
       title: "See every token, quota window, and session arc without leaving your menu bar.",
       text:
-        "Claude Statistics turns local AI coding history into a polished macOS command center for Claude Code, Codex CLI, Gemini CLI, and marketplace-installed workflow plugins.",
+        "Claude Statistics turns local AI coding history into a polished macOS command center for Claude Code, Codex CLI, Antigravity (Desktop & CLI), and marketplace-installed workflow plugins.",
       points: ["Local-first transcript parsing", "Quota and cost monitoring", "Plugin marketplace and CLI switching"],
       summaryTitle: "Claude + plugins",
       summaryText: "Install provider, terminal, subscription, and share-card plugins without restarting the app.",
@@ -145,7 +145,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
         {
           kicker: "Usage visibility",
           title: "Track live quota pressure before a workflow stalls.",
-          text: "Follow Claude windows, Codex plan context, Gemini grouped buckets, and plugin subscription endpoints at a glance."
+          text: "Follow Claude windows, Codex plan context, Antigravity token cost, and plugin subscription endpoints at a glance."
         },
         {
           kicker: "All-time analytics",
@@ -155,11 +155,11 @@ export const siteCopy: Record<Language, SiteCopy> = {
         {
           kicker: "Provider-aware design",
           title: "Providers and subscription endpoints can arrive through plugins.",
-          text: "Claude is the built-in default provider; Codex, Gemini, third-party endpoints, and future integrations ship through the marketplace — bringing quota windows, exhaust estimates, trend charts, and per-model pricing along with them."
+          text: "Claude is the built-in default provider; Codex, Antigravity, third-party endpoints, and future integrations ship through the marketplace — bringing quota windows, exhaust estimates, trend charts, and per-model pricing along with them."
         },
         {
           kicker: "Account switching",
-          title: "Swap live Claude, Codex, or Gemini identities without digging through dotfiles.",
+          title: "Swap live Claude or Codex identities without digging through dotfiles.",
           text: "Changing CLI identity becomes a product feature, not a shell ritual."
         },
         {
@@ -215,7 +215,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "Watch usage windows before they surprise you mid-flow.",
           items: [
             "Claude 5h and 7d tracking plus provider-aware menu bar status",
-            "Codex plan context, Gemini grouped quota buckets, and local usage trends",
+            "Codex plan context, Antigravity token trends, and local usage analytics",
             "Subscription plugins contribute their own quota windows, exhaust estimates, trend charts, and per-model pricing",
             "Auto-refresh, retry states, and clearer local usage visibility"
           ]
@@ -226,18 +226,18 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "Accounts and CLI identity",
       title: "Switch accounts inside the app, including the underlying CLI account it activates.",
       text:
-        "Claude Statistics can keep managed accounts for Claude, Codex, and Gemini, then switch the live account used by that provider when you choose another identity.",
+        "Claude Statistics can keep managed accounts for Claude and Codex, then switch the live account used by that provider when you choose another identity.",
       items: [
         "Add new provider accounts from Settings instead of manually editing auth files",
-        "Switch the active Claude, Codex, or Gemini CLI identity from the same panel",
+        "Switch the active Claude or Codex CLI identity from the same panel",
         "Keep provider switching and account switching separate so tool and user can change independently",
-        "Pair each workflow with your preferred terminal for fast session resume"
+        "Pair each workflow with your preferred terminal or desktop app for fast session resume"
       ],
       demo: [
         { provider: "Claude", title: "jinshi.tinystone@gmail.com", status: "Live now", active: true },
         { provider: "Claude", title: "719045032@qq.com", status: "Saved account" },
         { provider: "Codex", title: "Switch CLI identity on demand", status: "Managed in app" },
-        { provider: "Gemini", title: "Separate provider home and account state", status: "Ready to activate" }
+        { provider: "Antigravity", title: "Desktop + IDE + agy CLI transcripts & hooks", status: "Ready via plugin" }
       ]
     },
     share: {
@@ -325,7 +325,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       left: "Claude Statistics · Native macOS menu bar app · Built for serious AI workflows · MIT open source",
-      right: "Built for people who use Claude Code, Codex CLI, and Gemini CLI enough to care about context, cost, and momentum."
+      right: "Built for people who use Claude Code, Codex CLI, and Antigravity enough to care about context, cost, and momentum."
     }
   },
   zh: {
@@ -334,7 +334,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     meta: {
       title: "Claude Statistics | 原生 macOS AI 编码会话分析工具",
       description:
-        "在一个原生 macOS 菜单栏应用里统一查看 Claude Code、Codex CLI、Gemini CLI 和 marketplace 插件的会话、配额、账号、Token 与成本。"
+        "在一个原生 macOS 菜单栏应用里统一查看 Claude Code、Codex CLI、Antigravity 和 marketplace 插件的会话、配额、账号、Token 与成本。"
     },
     nav: {
       features: "亮点",
@@ -357,7 +357,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "为重度 AI 工作流打造的原生分析工具",
       title: "在菜单栏里看清 Token、配额窗口和会话轨迹。",
       text:
-        "Claude Statistics 把本地 AI 编码历史整理成一个精致、快速、原生的 macOS 控制中心，统一覆盖 Claude Code、Codex CLI、Gemini CLI 和插件市场安装的工作流插件。",
+        "Claude Statistics 把本地 AI 编码历史整理成一个精致、快速、原生的 macOS 控制中心，统一覆盖 Claude Code、Codex CLI、Antigravity（桌面端与 CLI）和插件市场安装的工作流插件。",
       points: ["本地优先的 transcript 解析", "配额与成本监控", "插件市场与 CLI 账号切换"],
       summaryTitle: "Claude + 插件",
       summaryText: "无需重启即可安装 provider、终端、订阅和分享卡插件。",
@@ -383,7 +383,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
         {
           kicker: "配额可见性",
           title: "在工作流被打断前，先看到实时配额压力。",
-          text: "快速查看 Claude 窗口、Codex 套餐信息、Gemini 分组 quota，以及插件订阅 endpoint。"
+          text: "快速查看 Claude 窗口、Codex 套餐信息、Antigravity Token 成本，以及插件订阅 endpoint。"
         },
         {
           kicker: "全时段分析",
@@ -393,11 +393,11 @@ export const siteCopy: Record<Language, SiteCopy> = {
         {
           kicker: "Provider 感知设计",
           title: "Provider 和订阅 endpoint 可以通过插件进入应用。",
-          text: "Claude 作为内置默认 provider；Codex、Gemini、第三方 endpoint 和未来集成都通过 marketplace 交付，配额窗口、剩余时间推断、趋势图、按模型定价一并接进来。"
+          text: "Claude 作为内置默认 provider；Codex、Antigravity、第三方 endpoint 和未来集成都通过 marketplace 交付，配额窗口、剩余时间推断、趋势图、按模型定价一并接进来。"
         },
         {
           kicker: "账号切换",
-          title: "不用翻 dotfiles，也能切换 Claude、Codex 或 Gemini 的在线账号。",
+          title: "不用翻 dotfiles，也能切换 Claude 或 Codex 的在线账号。",
           text: "CLI 账号切换直接变成产品能力，而不是终端里的手工流程。"
         },
         {
@@ -453,7 +453,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "在中途撞 quota 之前，先看到风险变化。",
           items: [
             "Claude 5 小时 / 7 天窗口与菜单栏动态状态",
-            "Codex 套餐信息、Gemini 分组 quota 与本地趋势图",
+            "Codex 套餐信息、Antigravity Token 趋势与本地统计",
             "订阅插件可贡献自己的配额窗口、剩余时间推断、趋势图和按模型成本估算",
             "自动刷新、重试状态与本地使用趋势"
           ]
@@ -464,18 +464,18 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "账号与 CLI 身份",
       title: "在应用里切账号，同时切换底层实际激活的 CLI 账号。",
       text:
-        "Claude Statistics 不只是显示当前登录状态。它可以保存 Claude、Codex、Gemini 的托管账号，并在你选择后切换对应 provider 当前生效的 live account。",
+        "Claude Statistics 不只是显示当前登录状态。它可以保存 Claude 与 Codex 的托管账号，并在你选择后切换对应 provider 当前生效的 live account。",
       items: [
         "在设置页添加 provider 账号，而不是手改认证文件",
-        "直接切换 Claude、Codex、Gemini 当前激活的 CLI 账号",
+        "直接切换 Claude、Codex 当前激活的 CLI 账号",
         "provider 切换与账号切换彼此独立，工具和身份可以分别调整",
-        "结合偏好终端，让恢复工作流更自然"
+        "结合偏好终端与桌面端，让恢复工作流更自然"
       ],
       demo: [
         { provider: "Claude", title: "jinshi.tinystone@gmail.com", status: "当前生效", active: true },
         { provider: "Claude", title: "719045032@qq.com", status: "已保存账号" },
         { provider: "Codex", title: "按需切换 CLI 身份", status: "应用内管理" },
-        { provider: "Gemini", title: "独立 provider home 与账号状态", status: "随时可激活" }
+        { provider: "Antigravity", title: "桌面端、IDE 与 agy CLI 转录和 Hook", status: "插件即装即用" }
       ]
     },
     share: {
@@ -563,7 +563,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       left: "Claude Statistics · 原生 macOS 菜单栏应用 · 为重度 AI 工作流打造 · MIT 开源",
-      right: "适合那些真正频繁使用 Claude Code、Codex CLI 和 Gemini CLI，并且在意上下文、成本和节奏的人。"
+      right: "适合那些真正频繁使用 Claude Code、Codex CLI 和 Antigravity，并且在意上下文、成本和节奏的人。"
     }
   }
 };

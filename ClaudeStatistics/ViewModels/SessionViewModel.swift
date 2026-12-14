@@ -210,7 +210,8 @@ final class SessionViewModel: ObservableObject {
         let statsMap = store.parsedStats
         let provider = store.provider
         let grouped = Dictionary(grouping: SessionHierarchy.families(from: filtered)) {
-            $0.root.cwd ?? $0.root.projectPath
+            let raw = $0.root.cwd ?? $0.root.projectPath
+            return raw.isEmpty ? provider.resolvedProjectPath(for: $0.root) : raw
         }
         projectGroups = grouped.map { key, families in
             let sortedFamilies = families.sorted {
@@ -415,19 +416,29 @@ final class SessionViewModel: ObservableObject {
     }
 
     func loadTrendData(for session: Session, granularity: TrendGranularity) async -> [TrendDataPoint] {
-        let file: ArchivedTranscriptFile?
-        if session.isArchived {
-            guard let archived = await archivedTranscriptFile(for: session) else { return [] }
-            file = archived
-        } else {
-            file = nil
-        }
+        let familySessions = [session] + subagents(for: session)
         let provider = store.provider
-        let path = file?.path ?? session.filePath
+        var inputs: [(path: String, archivedFile: ArchivedTranscriptFile?, estimate: Int64)] = []
+        inputs.reserveCapacity(familySessions.count)
+        for member in familySessions {
+            if member.isArchived {
+                guard let archived = await archivedTranscriptFile(for: member) else { continue }
+                inputs.append((archived.path, archived, Self.fileEstimate(archived.path)))
+            } else {
+                inputs.append((member.filePath, nil, Self.fileEstimate(member.filePath)))
+            }
+        }
+        guard !inputs.isEmpty else { return [] }
+        let totalEstimate = inputs.reduce(Int64(0)) { $0 + $1.estimate }
         return (try? await BackgroundWorkScheduler.shared.run(
-            estimatedBytes: Self.fileEstimate(path), priority: .interactive
+            estimatedBytes: totalEstimate, priority: .interactive
         ) {
-            withExtendedLifetime(file) { provider.parseTrendData(from: path, granularity: granularity) }
+            let series: [[TrendDataPoint]] = inputs.map { item in
+                withExtendedLifetime(item.archivedFile) {
+                    provider.parseTrendData(from: item.path, granularity: granularity)
+                }
+            }
+            return SessionHierarchy.mergeTrendPoints(series)
         }) ?? []
     }
 

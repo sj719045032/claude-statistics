@@ -176,6 +176,11 @@ struct SessionDetailView: View {
     @ViewBuilder
     private func statsContent(_ stats: SessionStats) -> some View {
         let familyMetrics = sessionFamilyMetrics(rootStats: stats)
+        let familyStats = SessionHierarchy.aggregateStats(
+            rootStats: stats,
+            subagents: subagents,
+            subagentStats: subagentStats
+        )
 
         // 1. Overview — identity: what session is this
         SectionCard {
@@ -256,11 +261,11 @@ struct SessionDetailView: View {
             loadData: loadTrendData
         )
 
-        // 4. Tokens + Models — unified breakdown
-        CostModelsCard(stats: stats)
+        // 4. Tokens + Models — unified breakdown (parent + subagents)
+        CostModelsCard(stats: familyStats)
 
         // 6. Tools
-        if !stats.toolUseCounts.isEmpty {
+        if !familyStats.toolUseCounts.isEmpty {
             SectionCard {
                 VStack(spacing: 6) {
                     HStack {
@@ -268,15 +273,15 @@ struct SessionDetailView: View {
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(.secondary)
                         Spacer()
-                        Text("detail.calls \(stats.toolUseTotal)")
+                        Text("detail.calls \(familyStats.toolUseTotal)")
                             .font(.system(size: 11))
                             .foregroundStyle(.tertiary)
                     }
 
                     Divider()
 
-                    let maxCount = stats.sortedToolUses.first?.count ?? 1
-                    ForEach(stats.sortedToolUses, id: \.name) { tool in
+                    let maxCount = familyStats.sortedToolUses.first?.count ?? 1
+                    ForEach(familyStats.sortedToolUses, id: \.name) { tool in
                         ToolBarRow(name: tool.name, count: tool.count, maxCount: maxCount)
                     }
                 }

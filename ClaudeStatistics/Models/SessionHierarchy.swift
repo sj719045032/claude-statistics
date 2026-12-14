@@ -103,6 +103,52 @@ struct SessionListMetrics {
 }
 
 enum SessionHierarchy {
+    static func aggregateStats(
+        rootStats: SessionStats,
+        subagents: [Session],
+        subagentStats: [String: SessionStats]
+    ) -> SessionStats {
+        guard !subagents.isEmpty else { return rootStats }
+
+        var merged = rootStats
+        var mergedAny = false
+        for subagent in subagents {
+            guard let child = subagentStats[subagent.id] else { continue }
+            mergedAny = true
+            merged.userMessageCount += child.userMessageCount
+            merged.assistantMessageCount += child.assistantMessageCount
+            if let childStart = child.startTime {
+                merged.startTime = min(merged.startTime ?? childStart, childStart)
+            }
+            if let childEnd = child.endTime {
+                merged.endTime = max(merged.endTime ?? childEnd, childEnd)
+            }
+            for (sliceDate, slice) in child.fiveMinSlices {
+                merged.fiveMinSlices[sliceDate, default: DaySlice()].merge(slice)
+            }
+        }
+        if mergedAny {
+            merged.precomputeAggregates()
+        }
+        return merged
+    }
+
+    static func mergeTrendPoints(_ series: [[TrendDataPoint]]) -> [TrendDataPoint] {
+        var buckets: [Date: (tokens: Int, cost: Double)] = [:]
+        for points in series {
+            for point in points {
+                var current = buckets[point.time] ?? (0, 0)
+                current.tokens += point.tokens
+                current.cost += point.cost
+                buckets[point.time] = current
+            }
+        }
+        return buckets.keys.sorted().map { date in
+            let entry = buckets[date]!
+            return TrendDataPoint(time: date, tokens: entry.tokens, cost: entry.cost)
+        }
+    }
+
     static func families(from sessions: [Session]) -> [SessionFamily] {
         guard !sessions.isEmpty else { return [] }
 

@@ -75,8 +75,15 @@ final class UsageTrendViewModel: ObservableObject {
         if requested?.source != key.source || requested?.version != key.version {
             clearCache()
         }
+        let preservesCurrentResult = result.map { current in
+            current.request.source == key.source
+                && current.request.granularity == key.granularity
+                && current.request.modelFilter == key.modelFilter
+        } ?? false
         requested = key
-        result = nil
+        if !preservesCurrentResult {
+            result = nil
+        }
         if let cached = cache[key] {
             worker.cancel()
             touch(key)

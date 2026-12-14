@@ -4,7 +4,7 @@ import ClaudeStatisticsKit
 enum ProviderRegistry {
     static let selectedProviderDefaultsKey = "selectedProvider"
     static let defaultProvider: ProviderKind = .claude
-    static let supportedProviders: [ProviderKind] = [.claude, .codex, .gemini]
+    static let supportedProviders: [ProviderKind] = [.claude, .codex, .antigravity]
 
     /// Plugin-contributed `SessionProvider` instances keyed by
     /// `descriptor.id`. Populated by `AppState` after `pluginRegistry`
@@ -72,10 +72,10 @@ enum ProviderRegistry {
         for plugin in plugins.providers.values {
             guard let providerPlugin = plugin as? any ProviderPlugin else { continue }
             let descriptorId = providerPlugin.descriptor.id
-            // Skip the three builtins — those are already covered by
+            // Skip providers in `supportedProviders` — those are already covered by
             // `provider(for: kind).builtinPricingModels` in the loop
             // ModelPricing.builtinModels does first.
-            if ProviderKind(rawValue: descriptorId) != nil { continue }
+            if supportedProviders.contains(where: { $0.rawValue == descriptorId }) { continue }
             guard let provider = providerPlugin.makeProvider() else { continue }
             merged.merge(provider.builtinPricingModels) { current, _ in current }
         }

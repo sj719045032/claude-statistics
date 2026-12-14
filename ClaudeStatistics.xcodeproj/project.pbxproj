@@ -2445,7 +2445,7 @@
 			repositoryURL = "https://github.com/LiYanan2004/MarkdownView";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.6.1;
+				minimumVersion = 3.0.0;
 			};
 		};
 		C927BC02711A30BEB80F2218 /* XCRemoteSwiftPackageReference "Sparkle" */ = {

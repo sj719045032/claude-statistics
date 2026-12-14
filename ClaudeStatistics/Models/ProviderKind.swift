@@ -17,13 +17,14 @@ struct ProviderKind: RawRepresentable, Hashable, Codable, Identifiable, Sendable
         self.rawValue = rawValue
     }
 
-    static let claude = ProviderKind(rawValue: "claude")!
-    static let codex  = ProviderKind(rawValue: "codex")!
-    static let gemini = ProviderKind(rawValue: "gemini")!
+    static let claude      = ProviderKind(rawValue: "claude")!
+    static let codex       = ProviderKind(rawValue: "codex")!
+    static let antigravity = ProviderKind(rawValue: "antigravity")!
+    static let gemini      = ProviderKind(rawValue: "gemini")!
 
     /// Replaces enum's auto-derived `allCases`. Iteration order is the
-    /// canonical display order Claude / Codex / Gemini.
-    static let allBuiltins: [ProviderKind] = [.claude, .codex, .gemini]
+    /// canonical display order Claude / Codex / Antigravity.
+    static let allBuiltins: [ProviderKind] = [.claude, .codex, .antigravity]
 
     var id: String { rawValue }
 
@@ -81,7 +82,11 @@ extension ProviderDescriptor {
 /// directly with the desired descriptor set.
 enum HostCanonicalToolName {
     static func resolve(_ raw: String?) -> String {
-        CanonicalToolName.resolve(raw, descriptors: ProviderKind.allBuiltins.map(\.descriptor))
+        var descriptors = ProviderKind.allBuiltins.map(\.descriptor)
+        if let legacyGemini = PluginDescriptorStore.descriptor(for: ProviderKind.gemini.rawValue) {
+            descriptors.append(legacyGemini)
+        }
+        return CanonicalToolName.resolve(raw, descriptors: descriptors)
     }
 }
 

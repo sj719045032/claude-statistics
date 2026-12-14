@@ -143,6 +143,7 @@ public struct SessionStats: Codable, Sendable {
             "fable-5", "mythos-5", "mythos-preview",
             "opus-4-8", "opus-4-7", "opus-4-6",
             "sonnet-5", "sonnet-4-6",
+            "gemini-",
         ]
         if millionTokenModels.contains(where: m.contains) {
             return 1_000_000

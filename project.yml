@@ -18,7 +18,7 @@ packages:
     from: "2.6.0"
   MarkdownView:
     url: https://github.com/LiYanan2004/MarkdownView
-    from: "2.6.1"
+    from: "3.0.0"
   SwiftSDK:
     url: https://github.com/TelemetryDeck/SwiftSDK
     from: "2.0.0"
