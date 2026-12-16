@@ -3,6 +3,30 @@
     <channel>
         <title>Claude Statistics</title>
         <item>
+            <title>3.7.1</title>
+            <pubDate>Wed, 16 Dec 2026 15:08:18 +0800</pubDate>
+            <link>https://github.com/sj719045032/claude-statistics</link>
+            <sparkle:version>3.7.1</sparkle:version>
+            <sparkle:shortVersionString>3.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[## What's New
+
+- **Session List Freeze Fix**: Fixed a SwiftUI `LazyVStack` layout/animation livelock on macOS 26 that could freeze the app at 100% CPU when expanding/collapsing project groups or refreshing active sessions; disclosure arrow rotation remains smoothly animated while avoiding bulk row transition animations and redundant tuple copies.
+- **Hot-Loaded Provider Rebinding**: Fixed an issue where trusting or updating a provider plugin (such as Antigravity) at runtime left the active session store and Usage tab bound to the Claude fallback until app restart.
+
+## 中文
+
+- **修复会话列表卡死问题**：修复 macOS 26 下展开/收起项目分组或后台刷新活跃会话时，`LazyVStack` 逐行过渡动画触发 SwiftUI 布局阶段死循环导致主线程 100% CPU 卡死的问题；保留分组箭头的平滑旋转动画，并移除多余的元组拷贝。
+- **修复插件热加载后数据源未切换**：修复运行时信任或更新 Provider 插件（如 Antigravity）后，会话列表和 Usage 页面仍停留在 Claude 回退实例、需要重启应用才恢复的问题。
+]]></description>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-3.7.1.zip" length="22956474" type="application/octet-stream" sparkle:edSignature="1fM/KYXfTfsT9wpmW+OZoYMhUQ5rTm0tfyWyY6h9yBBNNTx0DOMW+qcA2RMjxLJktwKxc0JJiYVA7SPQLb7fCQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/Claude.Statistics3.7.1-3.7.0.delta" sparkle:deltaFrom="3.7.0" length="1344810" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="8K4OrtdurhmviupydnurC8CtS8jXCfmzZpYZNC7lH7pN8KTdorQ2lw0DeuG85RojgNw52UQHq3kOS8miK6HADQ=="/>
+                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/Claude.Statistics3.7.1-3.6.1.delta" sparkle:deltaFrom="3.6.1" length="9815690" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="R4ns1dhuCgBZ5J4mDStJAae0VgjQf7iTUjXbG1bvI+JvlxtaaC1fPp45get7KPHdUC3cN36UVPw+1rfATsw4BQ=="/>
+                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/Claude.Statistics3.7.1-3.6.0.delta" sparkle:deltaFrom="3.6.0" length="9802366" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="rTjJ1bPQsW7dQkgRH9hm5aK+6LYl7SquuVtanA5S2BOISF1Za+gyX5l61ZiVAtq//WXUCiyZ6Orew70qp8VTDQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>3.7.0</title>
             <pubDate>Mon, 14 Dec 2026 17:48:22 +0800</pubDate>
             <link>https://github.com/sj719045032/claude-statistics</link>
@@ -25,7 +49,7 @@
 - **修复 Usage 趋势图闪烁 & 优化无 CLI 引导**：实时增量更新时不再清空重播折线图动画；未安装或未登录 `agy` 时展示温和的引导卡片，下方本地 5h / 7d 用量与费用趋势仍正常显示。
 - **修复归档空路径项目分组**：缺失路径的归档会话不再单独产生空白项目组。
 ]]></description>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-3.7.0.zip" length="22958251" type="application/octet-stream" sparkle:edSignature="p/4C/xO4aKjW2Ss7Is2kfw61tL9De/m6Ja2VqPWNZSq43izZGdjJMIDWNeohfApxFUyxv5zay+SiMnXXZGJ6DQ=="/>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-3.7.0.zip" length="22958251" type="application/octet-stream" sparkle:edSignature="p/4C/xO4aKjW2Ss7Is2kfw61tL9De/m6Ja2VqPWNZSq43izZGdjJMIDWNeohfApxFUyxv5zay+SiMnXXZGJ6DQ=="/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/Claude.Statistics3.7.0-3.6.1.delta" sparkle:deltaFrom="3.6.1" length="9807718" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="x9NIDKumm9JU3PHXkA+pBfgxGHE2dB2PGzPpptd7jUh68fH/ukXIJcIqT7LAfe6ZoTwWVhvU5iQ3B1hSYHlUDg=="/>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/Claude.Statistics3.7.0-3.6.0.delta" sparkle:deltaFrom="3.6.0" length="9818138" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="aaKrHBExXuy/c79sJQLfOwXNCwqOmpYALciSTBHcZRVnUB3FFhr5Sc4JNaIbfGFp0eUF08k4bkKpn3i12ghACQ=="/>
@@ -51,43 +75,11 @@
 - 会话保存或解析失败时，诊断日志会记录具体原因。
 - Codex 插件 1.2.1（设置 → 插件）修复了在 3.6.0 上安装或加载 Codex 1.2.0 后可能立即崩溃的问题。
 ]]></description>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-3.6.1.zip" length="21358772" type="application/octet-stream" sparkle:edSignature="XaxMq2PMOSMFjvKBOvzmyOnJDJHZ+Rkp2P44iX5ad5MWa3Xq/cx21gOR4tIDgHQJUVZpYED0/Q2hLiYlf4sGDg=="/>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-3.6.1.zip" length="21358772" type="application/octet-stream" sparkle:edSignature="XaxMq2PMOSMFjvKBOvzmyOnJDJHZ+Rkp2P44iX5ad5MWa3Xq/cx21gOR4tIDgHQJUVZpYED0/Q2hLiYlf4sGDg=="/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.1/Claude.Statistics3.6.1-3.6.0.delta" sparkle:deltaFrom="3.6.0" length="1387162" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="UoaSJ8ExAMBBehTkq9WcRl6pjb2e4aceUCos/u88te9t5LR1dGeTru9+iG2ieFcVKtxnIlDJnriAM/SVMC2kCQ=="/>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.1/Claude.Statistics3.6.1-3.5.11.delta" sparkle:deltaFrom="3.5.11" length="3417410" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="PFYTdxDh2yoFFiA044QHdxVJSpSXoKoebOglfuhXOQV67EWB8f8oxat8eO7UbLVnAof5mx3kmRZ2rjAZdczlDg=="/>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.1/Claude.Statistics3.6.1-3.5.10.delta" sparkle:deltaFrom="3.5.10" length="3437670" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="zdh5qUQYKyTmSpbQ+T7dzVxaYycnsNSRhzp/qpomT88Wxp1smx5Hevsnrzvp1Y0uLRKePFkSpqrrhAOrmmBwBA=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>3.6.0</title>
-            <pubDate>Mon, 14 Sep 2026 14:42:26 +0800</pubDate>
-            <link>https://github.com/sj719045032/claude-statistics</link>
-            <sparkle:version>3.6.0</sparkle:version>
-            <sparkle:shortVersionString>3.6.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description sparkle:format="markdown"><![CDATA[## What's New
-
-- Much lower CPU and memory with large or busy transcripts across Claude, Codex and Gemini (issue #18): appends read only the new bytes, parsing runs through one shared, bounded background queue, and aggregates update incrementally.
-- Transcript view loads page by page, so very large sessions open instantly; full-history search runs in the background. Archived transcripts page the same way.
-- Transcript archives are stored in segments and moved out of session rows, making rescans and database writes far cheaper. The first launch migrates existing data in the background.
-- Notch no longer re-reads a session's transcript on every tool call, and idle CPU drops below 1%.
-- Plugin SDK API 0.5.0: new Codex and Gemini plugins (1.2.0) with incremental parsing and transcript paging — update them in Settings → Plugins after installing this version.
-- Anonymous session-duration statistics are turned off.
-
-## 中文
-
-- 大型或频繁写入的会话在 Claude、Codex、Gemini 下的 CPU 与内存占用大幅降低（issue #18）：追加写入只读取新增内容，解析统一走有上限的后台队列，统计数据增量更新。
-- 会话详情按页加载，超大会话秒开；全历史搜索在后台进行；已归档的会话同样分页显示。
-- 会话归档改为分段存储并移出会话记录，重新扫描和数据库写入开销大幅下降；首次启动会在后台迁移已有数据。
-- 刘海（Notch）不再在每次工具调用时重读整份会话，空闲 CPU 降到 1% 以下。
-- 插件 SDK API 升级到 0.5.0：新版 Codex、Gemini 插件（1.2.0）支持增量解析与分页，安装本版本后请在 设置 → 插件 中更新。
-- 关闭匿名的会话时长统计。
-]]></description>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-3.6.0.zip" length="21360459" type="application/octet-stream" sparkle:edSignature="2uRHoNI4XkiHvAmSsVPjzkw5n5SuE8rs1gO5f9tkDJmdCtk48+nvqmfYSwYwXwGMGapZ74YFnheJLlLULglsBw=="/>
-            <sparkle:deltas>
-                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.0/Claude.Statistics3.6.0-3.5.11.delta" sparkle:deltaFrom="3.5.11" length="3426122" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="u9NX8kcFJ1jMXvJEs+trH0L9L1q5/I36b8CbA5M8S8/y4MochOIUW3JNwgVAey0Zidw+I73xo7NSbIrEk+lmDQ=="/>
-                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.0/Claude.Statistics3.6.0-3.5.10.delta" sparkle:deltaFrom="3.5.10" length="3465234" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="y/h3f1JZSvyIHM3x/SnvPijmEhhNgEIz3WseolhsllM+S7WNCOn9eI1x/akPEVuq0fe5Y3zrPhfUISmXQ1tsDg=="/>
-                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.6.0/Claude.Statistics3.6.0-3.5.9.delta" sparkle:deltaFrom="3.5.9" length="3450770" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="EtHfxtwxllO0Llx+76bENMfA5ZLaeVGOpJPDbHDT5/mDt1LU4rGP8VfzzJe0ziGOcPbYF95XcGywjUTiC20UBQ=="/>
             </sparkle:deltas>
         </item>
         <item>
@@ -98,10 +90,10 @@
             <sparkle:shortVersionString>3.1.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-3.1.0.zip" length="12471656" type="application/octet-stream" sparkle:edSignature="hCKqFWj93daTbLQ/e0uW56z6km5cCFkazh89PwdEJ1dwgtWS1B9KuExZ70uaD7Z+6KoI7rwZOE6CTkFjtKkDAg=="/>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-3.1.0.zip" length="12471656" type="application/octet-stream" sparkle:edSignature="hCKqFWj93daTbLQ/e0uW56z6km5cCFkazh89PwdEJ1dwgtWS1B9KuExZ70uaD7Z+6KoI7rwZOE6CTkFjtKkDAg=="/>
             <sparkle:deltas>
-                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/Claude.Statistics3.1.0-3.0.0.delta" sparkle:deltaFrom="3.0.0" length="1212338" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="n88vpygiv0QCV9WXLvzNja9hOYTJ5SIZRBlHgkVJ1jWzRPddVj95nfBE/DDkAEArrE7I6osj/GCfytDXhD7TDw=="/>
-                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/Claude.Statistics3.1.0-2.9.0.delta" sparkle:deltaFrom="2.9.0" length="1675382" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="B2UT1ffzOKZOgiJio6OmJsiyi/zTpxLmhcz3R4APDpnDFRQIQ0PWcCR4EduyjGav6SZ7F4cvBvssTEz9HKG4BA=="/>
+                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/Claude.Statistics3.1.0-3.0.0.delta" sparkle:deltaFrom="3.0.0" length="1212338" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="n88vpygiv0QCV9WXLvzNja9hOYTJ5SIZRBlHgkVJ1jWzRPddVj95nfBE/DDkAEArrE7I6osj/GCfytDXhD7TDw=="/>
+                <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/Claude.Statistics3.1.0-2.9.0.delta" sparkle:deltaFrom="2.9.0" length="1675382" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="B2UT1ffzOKZOgiJio6OmJsiyi/zTpxLmhcz3R4APDpnDFRQIQ0PWcCR4EduyjGav6SZ7F4cvBvssTEz9HKG4BA=="/>
             </sparkle:deltas>
         </item>
         <item>
@@ -112,7 +104,7 @@
             <sparkle:shortVersionString>3.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-3.0.0.zip" length="12281117" type="application/octet-stream" sparkle:edSignature="4ZdKikHv41gEp36n0G7AMWx7N84PCynWza83TEHmFWIcuRlT4sBOoYmnqP5QAoyoQ+WhYsvKVT5oq5L2XSQ/CA=="/>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-3.0.0.zip" length="12281117" type="application/octet-stream" sparkle:edSignature="4ZdKikHv41gEp36n0G7AMWx7N84PCynWza83TEHmFWIcuRlT4sBOoYmnqP5QAoyoQ+WhYsvKVT5oq5L2XSQ/CA=="/>
             <sparkle:deltas>
                 <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.0.0/Claude.Statistics3.0.0-2.9.0.delta" sparkle:deltaFrom="2.9.0" length="1426758" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="977616" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="QVLlSNk+RJ8klfkjaVwG94arwR1i9B/AzWbyXSJHfHEHmYLNtxjLfDNtUDHK6KvpUQCYByYi1M2vFgs2tAhICw=="/>
             </sparkle:deltas>
@@ -125,7 +117,7 @@
             <sparkle:shortVersionString>2.9.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.0/ClaudeStatistics-2.9.0.zip" length="11690975" type="application/octet-stream" sparkle:edSignature="x70vPy6OWTnmakcORWtg/sTMxemcidkDV09G2qmBtRWB9LtmRtKECcW+YxJ/sR81J7BpdNw1TYySLJ98cdS4Bg=="/>
+            <enclosure url="https://github.com/sj719045032/claude-statistics/releases/download/v3.7.1/ClaudeStatistics-2.9.0.zip" length="11690975" type="application/octet-stream" sparkle:edSignature="x70vPy6OWTnmakcORWtg/sTMxemcidkDV09G2qmBtRWB9LtmRtKECcW+YxJ/sR81J7BpdNw1TYySLJ98cdS4Bg=="/>
         </item>
     </channel>
 </rss>
