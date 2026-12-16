@@ -467,7 +467,7 @@ final class AppState: ObservableObject {
         ProviderRegistry.setSharedPluginRegistry(registry)
         PluginTrustGate.setPluginRegistry(registry)
         PluginTrustGate.setHostPluginFactories(AppState.hostPluginFactories)
-        PluginTrustGate.onPluginHotLoaded = { [weak self] manifest, _ in
+        PluginTrustGate.onPluginHotLoaded = { [weak self] manifest, plugin in
             Self.refreshDynamicTerminalRegistries(from: registry)
             // Hot-loaded plugin may have contributed a
             // SubscriptionAdapter / SubscriptionAccountManager (GLM,
@@ -476,6 +476,21 @@ final class AppState: ObservableObject {
             SubscriptionAdapterRouter.shared.refresh(from: registry)
             self?.wirePluginProviderInstances()
             self?.recomputeAvailableProviderKinds()
+            if let self,
+               let providerPlugin = plugin as? any ProviderPlugin,
+               let hotKind = ProviderKind(rawValue: providerPlugin.descriptor.id) {
+                if hotKind == self.providerKind {
+                    // During cold startup before trust approval, the active
+                    // store & primary UsageViewModel fell back to Claude. Rebind
+                    // both now that the real provider instance is registered.
+                    self.store.stop()
+                    self.store.start()
+                    self.configureUsageState(for: self.store.provider)
+                } else {
+                    self.providerContexts.ensureContext(for: hotKind).store.start()
+                    self.usageVMs.bootSecondary(for: hotKind)
+                }
+            }
             // Reuse the per-provider notch toggle's state-changed
             // notification so AppDelegate's `applyNotchProviderPreferences`
             // re-runs: a freshly hot-loaded provider plugin needs its

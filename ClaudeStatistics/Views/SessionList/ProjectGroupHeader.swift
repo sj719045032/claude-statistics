@@ -35,6 +35,7 @@ struct ProjectGroupHeader: View {
                 .foregroundStyle(.tertiary)
                 .frame(width: 10)
                 .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                .animation(Theme.quickSpring, value: isExpanded)
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onToggle)
 

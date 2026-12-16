@@ -207,9 +207,10 @@ struct SessionListView: View {
                             isShiftSelecting: isShiftPressed,
                             isRangePreviewed: previewProjectPaths.contains(group.projectPath),
                             onToggle: {
-                                withAnimation(Theme.quickSpring) {
-                                    viewModel.toggleProjectExpanded(group.projectPath)
-                                }
+                                // Avoid animating bulk row insertion/removal inside LazyVStack:
+                                // animated transitions over hundreds of rows can trigger a SwiftUICore
+                                // LazyLayoutViewCache phase-update livelock at 100% main-thread CPU.
+                                viewModel.toggleProjectExpanded(group.projectPath)
                             },
                             onToggleSelection: { extendingRange in
                                 viewModel.toggleSelectProject(
@@ -231,18 +232,12 @@ struct SessionListView: View {
                         )
 
                         if viewModel.isProjectExpanded(group.projectPath) {
-                            ForEach(Array(group.families.enumerated()), id: \.element.id) { familyIndex, family in
+                            ForEach(group.families) { family in
                                 sessionRow(
                                     session: family.root,
                                     aggregateMetrics: family.descendants.isEmpty ? nil : viewModel.metrics(for: family),
                                     isRangePreviewed: previewSessionIds.contains(family.root.id)
                                 )
-                                .transition(.asymmetric(
-                                    insertion: .push(from: .bottom),
-                                    removal: .push(from: .top)
-                                ))
-                                .animation(Theme.quickSpring.delay(Double(familyIndex) * 0.02), value: viewModel.isProjectExpanded(group.projectPath))
-
                             }
                         }
                     }
